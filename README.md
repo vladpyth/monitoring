@@ -6,7 +6,7 @@
 
 | Компонент | Порт | Назначение |
 |-----------|------|------------|
-| **Grafana** | http://localhost:3030 | Дашборды, логи (login: `admin` / `admin`) |
+| **Grafana** | http://localhost:13030 | Дашборды, логи (login: `admin` / `admin`) |
 | **Prometheus** | http://localhost:9090 | Сбор метрик |
 | **Loki** | http://localhost:3100 | Хранение логов |
 | **postgres_exporter** | 9187–9190 | Метрики PostgreSQL (по одной БД на сервис) |
@@ -45,14 +45,7 @@ cd monitoring
 docker compose up -d
 ```
 
-Откройте Grafana: http://localhost:3030 → Dashboard **Eco Services Overview**.
-
-Если порт занят, задайте свой перед запуском:
-
-```powershell
-$env:GRAFANA_PORT=3040
-docker compose up -d
-```
+Откройте Grafana: http://localhost:13030 → Dashboard **Eco Services Overview**.
 
 ## Что смотреть при 504 на `/api/magasin-factory`
 
