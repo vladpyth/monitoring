@@ -16,7 +16,7 @@ services:
   grafana:
     image: grafana/grafana:11.2.0
     ports:
-      - "3002:3000"
+      - "${GRAFANA_PORT:-3030}:3000"
     environment:
       GF_SECURITY_ADMIN_USER: admin
       GF_SECURITY_ADMIN_PASSWORD: admin
