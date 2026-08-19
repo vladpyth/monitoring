@@ -96,7 +96,7 @@
       "gridPos": { "h": 10, "w": 24, "x": 0, "y": 28 },
       "targets": [
         {
-          "expr": "{service=~\"$application\"} |= \"ERROR\" or {service=~\"$application\"} |~ \"magasin-factory|504|timeout|SQLException\"",
+          "expr": "{service=~\"$application\"} |~ \"ERROR|magasin-factory|504|timeout|SQLException\"",
           "refId": "A"
         }
       ],

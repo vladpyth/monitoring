@@ -47,6 +47,41 @@ docker compose up -d
 
 Откройте Grafana: http://localhost:13030 → Dashboard **Eco Services Overview**.
 
+## Доступ на сервере (удалённо)
+
+### Диагностика: команды только на test-server (не с vbox/ПК)
+
+```bash
+# 1. IP сервера
+hostname -I
+
+# 2. Grafana локально и по LAN IP (оба на test-server!)
+curl -I http://127.0.0.1:13030/login
+curl -I http://192.168.100.55:13030/login   # подставьте IP из hostname -I
+
+# 3. На каком интерфейсе слушает порт
+ss -tlnp | grep 13030
+docker port monitoring-grafana-1 2>/dev/null || docker port monitoring_grafana_1
+```
+
+| curl 127.0.0.1 | curl LAN IP | ss показывает | Причина |
+|----------------|-------------|---------------|---------|
+| 200 | FAIL | 127.0.0.1:13030 | Docker слушает только localhost → `docker compose down && up -d` с `0.0.0.0:13030` |
+| 200 | 200 | 0.0.0.0:13030 | На сервере OK → проблема сети между ПК и сервером |
+| FAIL | FAIL | — | Grafana не запущен |
+
+### Если с ПК/vbox timeout, а на test-server LAN IP работает
+
+Проверьте маршрут: `ping 192.168.100.55`, `Test-NetConnection -Port 13030` (Windows).
+
+### SSH-туннель (обход, если LAN не пускает)
+
+```powershell
+ssh -L 13030:127.0.0.1:13030 testsoft@192.168.100.55
+```
+
+Браузер: http://localhost:13030
+
 ## Что смотреть при 504 на `/api/magasin-factory`
 
 1. **Grafana → панель «Сервисы (up)»** — `eco-poo` должен быть UP. Если DOWN — Spring на 8081 не запущен или недоступен из Docker (`host.docker.internal`).
