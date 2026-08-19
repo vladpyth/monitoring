@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: eco
+    orgId: 1
+    folder: Eco
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /etc/grafana/provisioning/dashboards/json

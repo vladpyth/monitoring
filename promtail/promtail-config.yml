@@ -1,0 +1,42 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  - job_name: eco-rhzo
+    static_configs:
+      - targets: [localhost]
+        labels:
+          job: eco-rhzo
+          service: eco_service
+          __path__: /var/log/eco-rhzo/*.log
+
+  - job_name: eco-poo
+    static_configs:
+      - targets: [localhost]
+        labels:
+          job: eco-poo
+          service: eco_back_poo
+          __path__: /var/log/eco-poo/*.log
+
+  - job_name: eco-ponod
+    static_configs:
+      - targets: [localhost]
+        labels:
+          job: eco-ponod
+          service: eco_back_ponod
+          __path__: /var/log/eco-ponod/*.log
+
+  - job_name: eco-ponoinput
+    static_configs:
+      - targets: [localhost]
+        labels:
+          job: eco-ponoinput
+          service: eco_back_ponoinput
+          __path__: /var/log/eco-ponoinput/*.log

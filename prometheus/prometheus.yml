@@ -1,0 +1,66 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Spring Boot сервисы на хосте (IDE / gradlew bootRun)
+  - job_name: eco-rhzo
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['host.docker.internal:8080']
+        labels:
+          service: eco_service
+          module: rhzo
+
+  - job_name: eco-poo
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['host.docker.internal:8081']
+        labels:
+          service: eco_back_poo
+          module: roo
+
+  - job_name: eco-ponod
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['host.docker.internal:8082']
+        labels:
+          service: eco_back_ponod
+          module: roio
+
+  - job_name: eco-ponoinput
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['host.docker.internal:8083']
+        labels:
+          service: eco_back_ponoinput
+          module: ponoinput
+
+  # PostgreSQL (экспортеры ниже в docker-compose)
+  - job_name: postgres-rhzo
+    static_configs:
+      - targets: ['postgres-exporter-rhzo:9187']
+        labels:
+          database: eco_postgres
+
+  - job_name: postgres-poo
+    static_configs:
+      - targets: ['postgres-exporter-poo:9187']
+        labels:
+          database: eco_postgres_POO
+
+  - job_name: postgres-ponod
+    static_configs:
+      - targets: ['postgres-exporter-ponod:9187']
+        labels:
+          database: eco_postgres_PONOd
+
+  - job_name: postgres-ponoinput
+    static_configs:
+      - targets: ['postgres-exporter-ponoinput:9187']
+        labels:
+          database: eco_postgres_PONOinput
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
